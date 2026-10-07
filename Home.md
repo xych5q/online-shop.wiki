@@ -7,10 +7,10 @@
 | 姓名 | 角色 | GitHub |
 | --- | --- | --- |
 | 陈星宇 | 组长 / Scrum Master | xych5q |
-| 董嘉润 | 产品经理 PO | [jrdong666](https://github.com/jrdong666) |
-| 王振涛 | 后端 | [Tao1122-del](https://github.com/Tao1122-del) |
-| 林初俊 | 后端 | [Lotus0506](https://github.com/Lotus0506) |
-| 嵇宇锋 | 前端 | [qfwl1](https://github.com/qfwl1) |
+| 董嘉润 | 产品经理 PO | 待填 |
+| 王振涛 | 后端 | 待填 |
+| 林初俊 | 后端 | 待填 |
+| 嵇宇锋 | 前端 | 待填 |
 
 ## 项目仓库
 
