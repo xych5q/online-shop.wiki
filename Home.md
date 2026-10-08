@@ -36,7 +36,11 @@ https://github.com/xych5q/online-shop
 
 ## 汇报材料
 
-- [第 1 次阶段性评审汇报 PPT](https://github.com/xych5q/online-shop/blob/main/docs/slides/第1次阶段性评审汇报.pptx)（12 页，2026-10-08 评审用）—— 定位与范围、需求确定过程、矛盾裁决 C1~C4、功能需求全景、状态机与口令码、完成情况、工作任务表、演示 8 步、迭代 2 计划
+- [第 1 次阶段性评审汇报 PDF](https://github.com/xych5q/online-shop/blob/main/docs/slides/第1次阶段性评审汇报.pdf)（12 页，**点开即可翻页查看，无需下载**）
+- [PowerPoint 原文件 pptx](https://github.com/xych5q/online-shop/blob/main/docs/slides/第1次阶段性评审汇报.pptx)（需要下载编辑时用这个）
+- [备用在线预览（微软 Office 查看器）](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fxych5q%2Fonline-shop%2Fmain%2Fdocs%2Fslides%2F%E7%AC%AC1%E6%AC%A1%E9%98%B6%E6%AE%B5%E6%80%A7%E8%AF%84%E5%AE%A1%E6%B1%87%E6%8A%A5.pptx)（GitHub 预览打不开时用这个）
+
+内容：定位与范围、需求确定过程、矛盾裁决 C1~C4、功能需求全景、状态机与口令码、完成情况、工作任务表、演示 8 步、迭代 2 计划。
 
 ## 需求文档
 
