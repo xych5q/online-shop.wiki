@@ -36,15 +36,14 @@ https://github.com/xych5q/online-shop
 
 ## 汇报材料
 
-- [第 1 次阶段性评审汇报 PDF](https://github.com/xych5q/online-shop/blob/main/docs/slides/第1次阶段性评审汇报.pdf)
-- [PowerPoint 原文件 pptx](https://github.com/xych5q/online-shop/blob/main/docs/slides/第1次阶段性评审汇报.pptx
+- [第 1 次阶段性评审汇报 pptx](https://github.com/xych5q/online-shop/blob/main/docs/slides/第1次阶段性评审汇报.pptx)
 - [备用在线预览（微软 Office 查看器）](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fxych5q%2Fonline-shop%2Fmain%2Fdocs%2Fslides%2F%E7%AC%AC1%E6%AC%A1%E9%98%B6%E6%AE%B5%E6%80%A7%E8%AF%84%E5%AE%A1%E6%B1%87%E6%8A%A5.pptx)
 
 内容：定位与范围、需求确定过程、矛盾裁决 C1~C4、功能需求全景、状态机与口令码、完成情况、工作任务表、演示 8 步、迭代 2 计划。
 
 ## 需求文档
 
-- [需求规格说明书（v1.3）](需求规格说明书)（董嘉润、陈星宇）—— 功能需求 FR-S1~S9 / FR-B1~B5、矛盾裁决 C1~C4、状态机、排队与口令码规则、追踪矩阵
+- [需求规格说明书（v1.4）](需求规格说明书)（董嘉润、陈星宇）—— 功能需求 FR-S1~S9 / FR-B1~B5、矛盾裁决 C1~C4、状态机、排队与口令码规则、追踪矩阵
 - [用户故事与产品订单](用户故事与产品订单) —— 12 个故事、22 故事点
 - [用例表](用例表) —— TC 系列用例
 - [业务流程图](业务流程图)
@@ -61,9 +60,9 @@ https://github.com/xych5q/online-shop
 
 ## 测试
 
-- [第1次测试记录](第1次测试记录) —— JUnit 16/16 通过 + 用例对照表（2026-10-07）
+- [第1次测试记录](第1次测试记录) —— JUnit 18/18 通过 + 接口冒烟 44 项断言全通过 + 用例对照表（2026-10-13）
 
 ## 其他
 
-- 会议记录（docs/meeting/）
-- [验收材料清单](https://github.com/xych5q/online-shop/blob/main/docs/验收材料清单.md)
+- [构建与部署手册](构建与部署手册) —— Docker 镜像已由云端构建产出：`ghcr.io/xych5q/online-shop:0.1-iter1`
+- [演示录屏](https://github.com/xych5q/online-shop/blob/main/docs/design/screenshots/演示录屏.mp4)
