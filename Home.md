@@ -20,8 +20,8 @@ https://github.com/xych5q/online-shop
 
 - 项目名称：在线购物系统（挑战升级项目）
 - 开发方式：Scrum，**一个迭代对应一次需求升级**，迭代终点为该需求的成果验收通过（非评审）
-- 当前迭代：迭代 2（2026-10-19 ~ 未定），目标 = 挑战需求 A（商品管理升级 + 客户升级）
-- 已结束迭代：迭代 1（2026-09-17 ~ 2026-10-19），目标 = 基线需求 MVP，止于基线成果验收提交（10-19）
+- 当前迭代：迭代 2（2026-10-19 至 未定），目标 = 挑战需求 A（商品管理升级 + 客户升级）
+- 已结束迭代：迭代 1（2026-09-17 至 2026-10-19），目标 = 基线需求 MVP，止于基线成果验收提交（10-19）
 
 ## 评审记录
 
@@ -42,11 +42,16 @@ https://github.com/xych5q/online-shop
 - [第 1 次阶段性评审汇报 pptx](https://github.com/xych5q/online-shop/blob/main/docs/slides/第1次阶段性评审汇报.pptx)
 - [备用在线预览（微软 Office 查看器）](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fxych5q%2Fonline-shop%2Fmain%2Fdocs%2Fslides%2F%E7%AC%AC1%E6%AC%A1%E9%98%B6%E6%AE%B5%E6%80%A7%E8%AF%84%E5%AE%A1%E6%B1%87%E6%8A%A5.pptx)
 
-内容：定位与范围、需求确定过程、矛盾裁决 C1~C4、功能需求全景、状态机与口令码、完成情况、工作任务表、演示 8 步、迭代 2 计划。
+内容：定位与范围、需求确定过程、矛盾裁决 C1 至 C4、功能需求全景、状态机与口令码、完成情况、工作任务表、演示 8 步、迭代 2 计划。
+
+- [第 2 次阶段性评审汇报 pptx · 在线打开（微软 Office 查看器，评审演示用）](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fwiki%2Fxych5q%2Fonline-shop%2Ffiles%2F%E7%AC%AC2%E6%AC%A1%E9%98%B6%E6%AE%B5%E6%80%A7%E8%AF%84%E5%AE%A1%E6%B1%87%E6%8A%A5v2.pptx)
+- [第 2 次阶段性评审汇报 pptx · 下载原件（14 页）](https://raw.githubusercontent.com/wiki/xych5q/online-shop/files/%E7%AC%AC2%E6%AC%A1%E9%98%B6%E6%AE%B5%E6%80%A7%E8%AF%84%E5%AE%A1%E6%B1%87%E6%8A%A5v2.pptx)
+
+原件存于 wiki 仓库 `files/` 目录。14 页中 11 页带可点击的成果物链接（需求问题库、需求规格说明书、冲刺订单、责任矩阵、状态机 v2、接口设计、代码文件、测试记录、前端页面说明），评审现场可直接点开对应文档或代码。
 
 ## 需求文档
 
-- [需求规格说明书（v1.5）](需求规格说明书)（A.1 章 陈星宇 · A.2 章 董嘉润）—— 迭代 1 基线（FR-S1~S9 / FR-B1~B5、裁决 C1~C4）+ **迭代 2 变更章节（FR-C1~C11 商品管理、FR-D1~D7 客户账号、裁决 C5~C10、B 方案旧数据归档）**
+- [需求规格说明书（v1.5）](需求规格说明书)（A.1 章 陈星宇 · A.2 章 董嘉润）—— 迭代 1 基线（FR-S1 至 S9 / FR-B1 至 B5、裁决 C1 至 C4）+ **迭代 2 变更章节（FR-C1 至 C11 商品管理、FR-D1 至 D7 客户账号、裁决 C5 至 C10、B 方案旧数据归档）**
 - [用户故事与产品订单](用户故事与产品订单) —— 12 + 8 = 20 个故事
 - [用例表](用例表) —— TC 系列用例
 - [业务流程图](业务流程图)
