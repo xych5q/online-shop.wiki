@@ -49,6 +49,11 @@ https://github.com/xych5q/online-shop
 
 原件存于 wiki 仓库 `files/` 目录。14 页中 11 页带可点击的成果物链接（需求问题库、需求规格说明书、冲刺订单、责任矩阵、状态机 v2、接口设计、代码文件、测试记录、前端页面说明），评审现场可直接点开对应文档或代码。
 
+- [第 3 次阶段性评审汇报 pptx · 在线打开（微软 Office 查看器，评审演示用）](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fwiki%2Fxych5q%2Fonline-shop%2Ffiles%2F%E7%AC%AC3%E6%AC%A1%E9%98%B6%E6%AE%B5%E6%80%A7%E8%AF%84%E5%AE%A1%E6%B1%87%E6%8A%A5.pptx)
+- [第 3 次阶段性评审汇报 pptx · 下载原件（30 页）](https://raw.githubusercontent.com/wiki/xych5q/online-shop/files/%E7%AC%AC3%E6%AC%A1%E9%98%B6%E6%AE%B5%E6%80%A7%E8%AF%84%E5%AE%A1%E6%B1%87%E6%8A%A5.pptx)
+
+原件存于 wiki 仓库 `files/` 目录。30 页分五段：进度与目标、任务跟踪、需求升级与裁决、集成与发布（陈星宇）；D-8 第 3 次测试记录、D-9 部署与构建更新、D-10 测试执行统一入口（董嘉润）；交易与队列域 W-1 至 W-7 与整改闭环（王振涛）；卖家后台六大核心接口落地（林初俊）；前端改造与 2 分 36 秒录屏演示（嵇宇锋）。
+
 ## 需求文档
 
 - [需求规格说明书（v1.6）](需求规格说明书)（A.1 章 陈星宇 · A.2 章 董嘉润）—— 迭代 1 基线（FR-S1 至 S9 / FR-B1 至 B5、裁决 C1 至 C4）+ **迭代 2 变更章节（FR-C1 至 C11 商品管理、FR-D1 至 D7 客户账号、裁决 C5 至 C11、B 方案旧数据归档）**
