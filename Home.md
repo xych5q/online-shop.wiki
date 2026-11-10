@@ -21,7 +21,7 @@ https://github.com/xych5q/online-shop
 - 项目名称：在线购物系统（挑战升级项目）
 - 开发方式：Scrum，**一个迭代对应一次需求升级**，迭代终点为该需求的成果验收通过（非评审）
 - 当前迭代：迭代 2（2026-10-19 至 未定），目标 = 挑战需求 A（商品管理升级 + 客户升级）
-- 迭代 2 进度：五维加权 **100%**，代码全部合入 develop（`9de514a`），等待成果验收
+- 迭代 2 进度：五维加权 **100%**，代码已由 develop 合入 main（`a8260af`），tag `v0.2-iter2.1` 固定验收版本，等待成果验收
 - 迭代 2 结果：控制器接口由 17 个增至 32 个，JUnit 由 18 条增至 77 条，页面由 5 个增至 8 个，tag、镜像、Release 三件齐备
 - 下一迭代：挑战需求 B（B.1 订单升级 5 状态与双方取消、B.2 收藏与购物车），课程 Wiki 已于 2026-11-05 发布；澄清提问 50 条已拟，见[需求B的需求问题库](需求B的需求问题库)
 - 已结束迭代：迭代 1（2026-09-17 至 2026-10-19），目标 = 基线需求 MVP，止于基线成果验收提交（10-19）
@@ -114,5 +114,5 @@ https://github.com/xych5q/online-shop
 ## 其他
 
 - [构建与部署手册](构建与部署手册) —— 容器镜像由云端构建产出：迭代 2 为 `ghcr.io/xych5q/online-shop:0.2-iter2`（迭代 1 为 `0.1-iter1`）
-- [迭代 2 演示录屏（1600p）](https://github.com/xych5q/online-shop/releases/tag/v0.2-iter2) —— 随 Release v0.2-iter2 发布，附件 `online-shop-demo-0.2-iter2.mp4`
+- [迭代 2 演示录屏（1600p）](https://github.com/xych5q/online-shop/releases/tag/v0.2-iter2.1) —— 随 Release v0.2-iter2.1 发布，附件 `online-shop-demo-0.2-iter2.1.mp4`
 - [迭代 1 演示录屏（归档）](https://github.com/xych5q/online-shop/blob/v0.1-iter1/docs/design/screenshots/演示录屏.mp4)
