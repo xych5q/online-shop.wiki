@@ -184,3 +184,12 @@ https://github.com/xych5q/online-shop
 - [构建与部署手册](构建与部署手册) —— 容器镜像由云端构建产出：迭代 2 为 `ghcr.io/xych5q/online-shop:0.2-iter2`（迭代 1 为 `0.1-iter1`）
 - [迭代 2 演示录屏（1600p）](https://github.com/xych5q/online-shop/releases/tag/v0.2-iter2.1) —— 随 Release v0.2-iter2.1 发布，附件 `online-shop-demo-0.2-iter2.1.mp4`
 - [迭代 1 演示录屏（归档）](https://github.com/xych5q/online-shop/blob/v0.1-iter1/docs/design/screenshots/演示录屏.mp4)
+
+
+## 迭代 4 交付物（挑战需求 C）
+
+- [状态机 v4（迭代 4）](状态机v4（迭代4）) —— W4-1 交付：7 状态单向、取消窗口、支付退款字段与事件
+- [订单支付域断言清单（迭代 4）](订单支付域断言清单（迭代4）) —— W4-8 交付：五类硬断言与落位依赖
+- [接口设计 v4（迭代 4）](接口设计v4（迭代4）) —— W4-5 已写总览与订单支付域，其余域待收明细统稿
+- [业务流程图 v4（迭代 4）](业务流程图v4（迭代4）) —— W4-6 支付主流程与售后主分支
+- [演示录屏脚本（迭代 4）](演示录屏脚本（迭代4）) —— W4-6 交嵇宇锋 J4-5，脚本先行录制排后
