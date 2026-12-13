@@ -2,7 +2,7 @@
 
 > 第 1 组 · 林初俊　|　迭代 4 · 挑战需求 C　|　2026-12-13
 > 依据：工作手册 L4-1~L4-3；Wiki **SRS v1.8（2026-12-08）** FR-L1~L6 与 §7 DDD 约定；Wiki **状态机 v4（2026-12-12）**；Wiki **接口设计 v4（2026-12-12）**；陈星宇 C4-2 DDD 骨架（`e4f40dc`）。
-> 状态：**设计草案 v2（2026-12-13，按 Wiki 正文核实）**——发货事件链、确认收货条件已定；剩余 3 个缺口见第七节，Wiki 行号证据见第九节。
+> 状态：**设计草案 v2（2026-12-13，按 Wiki 正文核实）**——发货事件链、确认收货条件已定；剩余待确认项见第七节，Wiki 行号证据见第九节。
 > 维护：林初俊（L4-1）；王振涛 W4-5 统稿时引用本页；代码落地后把“待确认”改为“已实现”。
 
 ---
@@ -88,12 +88,24 @@ public interface ShipmentRepository extends DomainRepository<Shipment, Long> {
 | `queryForBuyer(buyerToken, orderId)` | 只读 | 校验订单归属；未发货返回待发货视图 |
 | `confirmReceipt(buyerToken, orderId)` | **归订单域** | 仅 `SHIPPING` 可调用；不要求物流已签收；本域不造状态 |
 
-**发货链路（SRS §7 事务边界，2026-12-13 核实）**
+**A3 正式契约（王振涛 2026-12-13 确认）**
 
-1. 卖家在订单域执行 **A3**：`PREPARED → SHIPPING`，同时录入 `carrier` / `trackingNo`，订单聚合产生发货事件（事件名暂定 `OrderShippedEvent`，与王振涛约定）；
-2. 配送域消费事件，在**独立事务**创建 `Shipment`（初始状态 `PICKED` 已揽收）；
-3. 不把订单状态和 Shipment 放同一个事务——SRS §7 明确「一个事务只改一个聚合；发货后通知配送走事件加独立事务，保持最终一致」；
-4. 配送创建失败要有重试/补偿，不能出现「订单已发货、物流没有记录」。
+- Order 聚合：`ship(Carrier carrier, TrackingNo trackingNo)`；
+- 应用服务：`OrderService.ship(token, orderId, carrier, trackingNo)`；
+- 端点：`POST /api/seller/orders/{id}/ship`，请求体 `{ "carrier": "SF", "trackingNo": "SF1234567890" }`；
+- `advance` 不再推进到 `SHIPPING`，只做 `PAID → CONFIRMED → PREPARED`；A3 走专用 ship 端点；
+- 事件：`OrderShippedEvent`，字段 `orderId / carrier / trackingNo`；在 `ship()` 写状态与 P2 审计的同一处加入聚合事件缓冲，应用服务**事务提交后 pull**；
+- SRS v1.8 §7 事件清单暂无 `OrderShippedEvent`，王振涛已登记为 C4-1 开放项，不单方面改 SRS；
+- 配送域消费事件，在**独立事务**创建 `Shipment`（初始 `PICKED`）；订单事务内不改 Shipment。
+
+**发货链路（SRS §7 事务边界）**
+
+1. 卖家调用 ship 端点 → `OrderService.ship` → Order 聚合 `ship()`：`PREPARED → SHIPPING`，写审计、加入 `OrderShippedEvent`；
+2. 事务提交后 pull 事件；
+3. 配送域消费事件，独立事务创建 Shipment；
+4. 创建失败要重试/补偿，不能出现「订单已发货、物流没有记录」。
+
+**端点归属待确认**：`POST /api/seller/orders/{id}/ship` 的业务方法与事件归王振涛 W4-4；Controller 映射放我的 `SellerController` 还是他的 `SellerOrderController`，需要一句话确认，避免重复映射。
 
 **确认收货（状态机 v4 §2.4，2026-12-13 核实）**
 
@@ -199,10 +211,11 @@ public interface ShipmentRepository extends DomainRepository<Shipment, Long> {
 
 ---
 
-## 七、剩余 3 个缺口（已核实版）
+## 七、待确认/阻塞项（已核实版）
 
-**已核实、不再讨论（Wiki 正文为据）：**
+**已核实、不再讨论：**
 
+- **A3 发货契约已定**：`Order.ship(carrier, trackingNo)` + `OrderService.ship(...)` + `POST /api/seller/orders/{id}/ship` + `OrderShippedEvent(orderId/carrier/trackingNo)`，提交后 pull、配送独立事务（王振涛 2026-12-13）；
 - 发货事务：订单 A3 转 `SHIPPING` 并发事件，配送**独立事务**创建 Shipment（SRS §7 第 385 行）；
 - 确认收货：**仅 `SHIPPING` 可调用**，不要求物流已签收（状态机 v4 第 107 行）；
 - 订单状态英文值：状态机 v4 注明是**实现建议值**，待陈星宇 C4-1 收编，前端不要写死；
@@ -213,16 +226,18 @@ public interface ShipmentRepository extends DomainRepository<Shipment, Long> {
 | # | 问题 | 找谁 | 我的建议 |
 |---|---|---|---|
 | 1 | `Shipment` 的 PO / 仓储实现由我在 `infrastructure` 新增，包路径怎么定？ | 陈星宇 C4-2 | 按 C4-2 注释“各域负责人在 infrastructure 实现”，确认 `infrastructure/persistence` + `infrastructure/repository` |
-| 2 | Order 9 个新字段没有运费/折扣金额，L4-4 的运费、会员折扣明细存哪？ | 王振涛 W4-4 + 陈星宇 | 至少加 `shippingFee`、`discountAmount` 两个字段，或明确只存总额并约定展示算法 |
+| 2 | Order 9 个新字段没有运费/折扣金额 | 陈星宇 C4-2（王振涛建议） | 补 `shippingFee`、`discountAmount` 两个 nullable 字段，并同步 `totalAmount = 商品金额 + 运费 − 折扣`；L4-4 读这两个字段展示 |
 | 3 | `BirthdayBenefit` 到底建不建？SRS FR-X4 写了它，但 §7 值对象清单没有 | 陈星宇 + 组长 | 要么补一个值对象，要么明确生日折扣写在 `OrderPricingService` 内、不单独建值对象 |
+| 4 | `POST /api/seller/orders/{id}/ship` 的 Controller 映射放哪？ | 王振涛 + 组长 | 业务方法与事件归 W4-4；映射建议放我的 `SellerController`，避免和他 `SellerOrderController` 重复 |
+| 5 | C4-2 的 `e4f40dc` 仍未合 develop、也没有开放 PR | 陈星宇 | 请他尽快开 PR/合入；合入前我只能做设计与测试草案，不能按手册边界写代码 |
 
 ---
 
 ## 八、下一步
 
-1. 把第七节 3 个问题发群，@陈星宇、王振涛确认；
+1. 把第七节 5 个待确认项发群：@陈星宇（C4-2 PR、PO 归属、运费字段、BirthdayBenefit）、@王振涛（ship 端点映射、事件类包路径）；
 2. C4-2 合并进 develop 后，按此建 `Shipment` 聚合、仓储接口、PO 与接口；
-3. 先写 `Shipment` 聚合单测（四态单向、运单号改一次、轨迹追加、非法流转抛异常），再接 Controller。
+3. 先写 `Shipment` 聚合单测（四态单向、运单号改一次、轨迹追加、非法流转抛异常），再接事件消费者与 Controller。
 
 ---
 
