@@ -2,7 +2,7 @@
 
 > 第 1 组 · 林初俊　|　迭代 4 · 挑战需求 C　|　2026-12-13
 > 依据：工作手册 L4-1~L4-3；Wiki **SRS v1.8（2026-12-08）** FR-L1~L6 与 §7 DDD 约定；Wiki **状态机 v4（2026-12-12）**；Wiki **接口设计 v4（2026-12-12）**；陈星宇 C4-2 DDD 骨架（`e4f40dc`）。
-> 状态：**设计草案 v2（2026-12-13，按 Wiki 正文核实）**——发货事件链、确认收货条件已定；剩余待确认项见第七节，Wiki 行号证据见第九节。
+> 状态：**设计草案 v3（2026-12-14，C4-2/PR #58 已合并）**——A3、确认收货、PO 路径、运费字段、BirthdayBenefit 均已定；仅剩 ship 端点映射与事件派发 2 项待王振涛确认。
 > 维护：林初俊（L4-1）；王振涛 W4-5 统稿时引用本页；代码落地后把“待确认”改为“已实现”。
 
 ---
@@ -198,7 +198,8 @@ public interface ShipmentRepository extends DomainRepository<Shipment, Long> {
 
 | 位置 | 字段 | 取值 |
 |---|---|---|
-| 发货弹窗 | 快递公司 | `SF` 顺丰 / `ZTO` 中通 / `YTO` 圆通（固定三家） |
+| 发货弹窗 | 快递公司 | `SF` 顺丰 / `ZHONGTO` 中通 / `YUANTO` 圆通（后端枚举，固定三家） |
+| 订单页 | 订单状态 | `PLACED` 客户下单 / `PENDING_PAYMENT` 待支付 / `PAID` 已支付 / `CONFIRMED` 商家确认 / `PREPARED` 备货完成 / `SHIPPING` 开始发货 / `COMPLETED` 交易完成 / `CANCELLED` 已取消（SRS §4.2 正式值） |
 | 发货弹窗 | 运单号 | 文本，必填 |
 | 物流卡片 | `carrierLabel` / `trackingNo` | 顺丰 · SF123... |
 | 物流卡片 | `status` / `statusLabel` | `PICKED` 已揽收 / `IN_TRANSIT` 运输中 / `OUT_FOR_DELIVERY` 派送中 / `DELIVERED` 已签收 |
@@ -211,33 +212,36 @@ public interface ShipmentRepository extends DomainRepository<Shipment, Long> {
 
 ---
 
-## 七、待确认/阻塞项（已核实版）
+## 七、剩余待确认（2026-12-14 更新）
 
-**已核实、不再讨论：**
+**已关闭、不再讨论：**
 
-- **A3 发货契约已定**：`Order.ship(carrier, trackingNo)` + `OrderService.ship(...)` + `POST /api/seller/orders/{id}/ship` + `OrderShippedEvent(orderId/carrier/trackingNo)`，提交后 pull、配送独立事务（王振涛 2026-12-13）；
-- 发货事务：订单 A3 转 `SHIPPING` 并发事件，配送**独立事务**创建 Shipment（SRS §7 第 385 行）；
-- 确认收货：**仅 `SHIPPING` 可调用**，不要求物流已签收（状态机 v4 第 107 行）；
-- 订单状态英文值：状态机 v4 注明是**实现建议值**，待陈星宇 C4-1 收编，前端不要写死；
-- 会员门槛：SRS 未定量，沿用 C4-2 默认 5000/1000，调整时只改 `MemberLevel` 一处并告知陈星宇。
+- **A3 发货契约**：`Order.ship(carrier, trackingNo)` + `OrderService.ship(...)` + `POST /api/seller/orders/{id}/ship` + `OrderShippedEvent(orderId/carrier/trackingNo)`，提交后 pull、配送独立事务；
+- 发货事务：订单 A3 转 `SHIPPING` 并发事件，配送独立事务创建 Shipment（SRS §7）；
+- 确认收货：仅 `SHIPPING` 可调用，不要求物流已签收（状态机 v4）；
+- **订单状态英文值已收编 SRS §4.2**：`PLACED / PENDING_PAYMENT / PAID / CONFIRMED / PREPARED / SHIPPING / COMPLETED / CANCELLED`，前端直接按这 8 个写；
+- **快递公司枚举**：`SF` 顺丰 / `ZHONGTO` 中通 / `YUANTO` 圆通（不是 ZTO / YTO）；
+- **Shipment PO/仓储**：陈星宇同意放 `infrastructure/persistence` + `infrastructure/repository`；domain 放聚合与仓储接口、零注解；
+- **运费/折扣字段**：陈星宇已在 `a4d0820` 补 `shippingFee`、`discountAmount`（nullable），`totalAmount = 商品金额 + 运费 − 折扣`；L4-4 直接取这两个字段展示；
+- **`BirthdayBenefit` 不建**：生日折扣写入 `OrderPricingService`，SRS FR-X4 已改落点，与 §7 值对象清单一致；
+- **C4-2 PR #58 已合并**（`e4f40dc` + `a4d0820`）；本地网络恢复后拉 develop 即可拿到骨架；
+- 会员门槛 5000/1000 按默认值执行，调整时只改 `MemberLevel` 一处并群里说一声。
 
-**仍需确认：**
+**仍需确认（都在王振涛侧）：**
 
 | # | 问题 | 找谁 | 我的建议 |
 |---|---|---|---|
-| 1 | `Shipment` 的 PO / 仓储实现由我在 `infrastructure` 新增，包路径怎么定？ | 陈星宇 C4-2 | 按 C4-2 注释“各域负责人在 infrastructure 实现”，确认 `infrastructure/persistence` + `infrastructure/repository` |
-| 2 | Order 9 个新字段没有运费/折扣金额 | 陈星宇 C4-2（王振涛建议） | 补 `shippingFee`、`discountAmount` 两个 nullable 字段，并同步 `totalAmount = 商品金额 + 运费 − 折扣`；L4-4 读这两个字段展示 |
-| 3 | `BirthdayBenefit` 到底建不建？SRS FR-X4 写了它，但 §7 值对象清单没有 | 陈星宇 + 组长 | 要么补一个值对象，要么明确生日折扣写在 `OrderPricingService` 内、不单独建值对象 |
-| 4 | `POST /api/seller/orders/{id}/ship` 的 Controller 映射放哪？ | 王振涛 + 组长 | 业务方法与事件归 W4-4；映射建议放我的 `SellerController`，避免和他 `SellerOrderController` 重复 |
-| 5 | C4-2 的 `e4f40dc` 仍未合 develop、也没有开放 PR | 陈星宇 | 请他尽快开 PR/合入；合入前我只能做设计与测试草案，不能按手册边界写代码 |
+| 1 | `POST /api/seller/orders/{id}/ship` 的 Controller 映射放哪？ | 王振涛 + 组长 | 业务方法与事件归 W4-4；映射建议放我的 `SellerController`，避免与他的 `SellerOrderController` 重复 |
+| 2 | `OrderShippedEvent` 类放哪个包、事务提交后由谁 pull/派发？ | 王振涛 | 事件类放订单域；由 `OrderService` 提交后派发，我实现消费者，按 orderId 幂等建 Shipment |
 
 ---
 
 ## 八、下一步
 
-1. 把第七节 5 个待确认项发群：@陈星宇（C4-2 PR、PO 归属、运费字段、BirthdayBenefit）、@王振涛（ship 端点映射、事件类包路径）；
-2. C4-2 合并进 develop 后，按此建 `Shipment` 聚合、仓储接口、PO 与接口；
-3. 先写 `Shipment` 聚合单测（四态单向、运单号改一次、轨迹追加、非法流转抛异常），再接事件消费者与 Controller。
+1. 网络恢复后 `git pull origin develop`，确认本地有 `a4d0820`（PR #58 已合并）；
+2. 向王振涛确认剩余 2 项：ship 端点映射归属、`OrderShippedEvent` 包路径与派发方式；
+3. 按此建 `Shipment` 聚合、仓储接口、PO 与事件消费者，先写单测（四态单向、运单号改一次、轨迹追加、非法流转抛异常），再接 Controller；
+4. 把快递枚举 `SF/ZHONGTO/YUANTO` 和订单 8 状态同步给嵇宇锋。
 
 ---
 
