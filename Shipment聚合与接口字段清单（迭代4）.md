@@ -2,7 +2,7 @@
 
 > 第 1 组 · 林初俊　|　迭代 4 · 挑战需求 C　|　2026-12-13
 > 依据：工作手册 L4-1~L4-3；Wiki **SRS v1.8（2026-12-08）** FR-L1~L6 与 §7 DDD 约定；Wiki **状态机 v4（2026-12-12）**；Wiki **接口设计 v4（2026-12-12）**；陈星宇 C4-2 DDD 骨架（`e4f40dc`）。
-> 状态：**设计草案 v3（2026-12-14，C4-2/PR #58 已合并）**——A3、确认收货、PO 路径、运费字段、BirthdayBenefit 均已定；仅剩 ship 端点映射与事件派发 2 项待王振涛确认。
+> 状态：**已实现并合入（2026-12-15）**——Shipment 聚合/PO/仓储/服务/查询/接口/事件消费者全部落地；PR #61、#62 已合入；PR #63 补齐 TrackingPort/ManualTrackingAdapter/ShipmentQueryService（待合并）。
 > 维护：林初俊（L4-1）；王振涛 W4-5 统稿时引用本页；代码落地后把“待确认”改为“已实现”。
 
 ---
@@ -257,3 +257,22 @@ public interface ShipmentRepository extends DomainRepository<Shipment, Long> {
 | [[状态机v4（迭代4）]] | 85 / 107 | R1 确认收货转移；守卫：仅 SHIPPING、操作者为下单客户 |
 | [[接口设计v4（迭代4）]] | 18 / 72~81 / 165 | confirm-receipt 候选路径；仅 SHIPPING；配送端点待 L4-2/L4-3 交付 |
 | [[业务流程图v4（迭代4）]] | 头部说明 | **只覆盖支付与售后流程，没有配送流程图**，不能作为配送依据 |
+
+---
+
+## 十、DDD 构件落地对照（2026-12-15）
+
+| 手册要求 | 实现位置 | 说明 |
+|---|---|---|
+| Shipment 聚合根 | `domain/aggregate/Shipment.java` | 四态单向、无 setter、非法流转抛 `DomainException` |
+| Carrier / TrackingNo / ShipmentStatus | `domain/valueobject/`（C4-2） | 固定三家、运单号值对象、四态 |
+| TrackingPort | `domain/port/TrackingPort.java` | 运单端口 |
+| ManualTrackingAdapter | `infrastructure/tracking/ManualTrackingAdapter.java` | 本期人工录入、不接外部快递接口 |
+| ShipmentQueryService | `application/ShipmentQueryService.java` | 买家/商家只读查询 |
+| ShipmentView | `application/view/ShipmentView.java` | 只读 DTO |
+| ShipmentStatusChangedEvent | `domain/event/ShipmentStatusChangedEvent.java` | 聚合 pull 取出，不依赖 Spring Event |
+| 事件独立事务处理 | `application/ShipmentEventDispatcher.java` | `REQUIRES_NEW` |
+| OrderShippedEvent 消费者 | `infrastructure/event/ShipmentOrderEventAdapter.java` | 实现 `OrderEventPort`，调 `createFromShippedOrder` |
+| ShipmentRepository | `domain/repository` + `infrastructure/repository` | 接口在 domain、PO/实现在 infrastructure |
+
+**联调状态**：PR #60 已合入，`/ship` / `confirm-receipt` / `OrderShippedEvent` 联调用例（TC-C-14/15）通过；`ShipmentTest` 7/7、`ShipmentApiTest` 8/8。
