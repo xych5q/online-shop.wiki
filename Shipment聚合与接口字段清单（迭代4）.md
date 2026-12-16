@@ -2,7 +2,7 @@
 
 > 第 1 组 · 林初俊　|　迭代 4 · 挑战需求 C　|　2026-12-13
 > 依据：工作手册 L4-1~L4-3；Wiki **SRS v1.8（2026-12-08）** FR-L1~L6 与 §7 DDD 约定；Wiki **状态机 v4（2026-12-12）**；Wiki **接口设计 v4（2026-12-12）**；陈星宇 C4-2 DDD 骨架（`e4f40dc`）。
-> 状态：**已实现并合入（2026-12-15）**——Shipment 聚合/PO/仓储/服务/查询/接口/事件消费者全部落地；PR #61、#62 已合入；PR #63 补齐 TrackingPort/ManualTrackingAdapter/ShipmentQueryService（待合并）。
+> 状态：**已实现并合入（2026-12-15）**——Shipment 聚合/PO/仓储/服务/查询/接口/事件消费者全部落地；PR #61、#62 已合入；PR #63 补齐 TrackingPort/ManualTrackingAdapter/ShipmentQueryService 已合入。
 > 维护：林初俊（L4-1）；王振涛 W4-5 统稿时引用本页；代码落地后把“待确认”改为“已实现”。
 
 ---
