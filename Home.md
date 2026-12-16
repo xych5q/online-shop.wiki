@@ -77,9 +77,10 @@ https://github.com/xych5q/online-shop
 
 原件存于 wiki 仓库 `files/` 目录。31 页五人汇总，迭代 3 收官口径：总进度 44/44 与五维加权 100%、仓库综述（陈星宇 6 页）；购物车域从 0 到 1——产品侧三件套、6 个端点与三条硬口径、86 项接口断言与"假失败"定位、协作与发版（董嘉润 5 页）；W3-5 意向队列退役与 W3-6 统稿证据链（王振涛 5 页）；L3-4 历史商品改按订单、L3-7 测试线收口 129/129、L3-8 文档同步（林初俊 6 页）；五个前端页面与结构复用边界（嵇宇锋 9 页）。配图均取自禅道、GitHub 与本地实跑，不贴占位图。
 
-- [第 6 次阶段性评审汇报 pptx · 组长部分（陈星宇，7 页）](https://raw.githubusercontent.com/wiki/xych5q/online-shop/files/%E7%AC%AC6%E6%AC%A1%E9%98%B6%E6%AE%B5%E6%80%A7%E8%AF%84%E6%B1%87%E6%8A%A5-%E7%BB%84%E9%95%BF%E9%83%A8%E5%88%86.pptx)
+- [第 6 次阶段性评审汇报 pptx · 在线打开（微软 Office 查看器，评审演示用）](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fwiki%2Fxych5q%2Fonline-shop%2Ffiles%2F%E7%AC%AC6%E6%AC%A1%E9%98%B6%E6%AE%B5%E6%80%A7%E8%AF%84%E5%AE%A1%E6%B1%87%E6%8A%A5.pptx)
+- [第 6 次阶段性评审汇报 pptx · 下载原件（38 页）](https://raw.githubusercontent.com/wiki/xych5q/online-shop/files/%E7%AC%AC6%E6%AC%A1%E9%98%B6%E6%AE%B5%E6%80%A7%E8%AF%84%E5%AE%A1%E6%B1%87%E6%8A%A5.pptx)
 
-原件存于 wiki 仓库 `files/` 目录。7 页为组长（配置管理员 / Scrum Master）部分：迭代 4 进度与五维加权 100%、任务跟踪与禅道优先级分级、需求设计阶段主笔的 5 条个性化需求（FR-X1 至 FR-X5）、需求与代码交付、仓库综述与集成发版；讲稿见 [第6次阶段性评审报告](第6次阶段性评审报告)。五人汇总原件待各组员部分齐备后合并发布。
+原件存于 wiki 仓库 `files/` 目录。38 页五人汇总，迭代 4（挑战需求 C）收官口径：小组总进度、仓库综述、PR 治理与 Code Owner、需求设计、DDD 骨架与集成发版（陈星宇 7 页）；9 条任务、产品交付、D4-2 售后域 DDD、两个 PR、176 项接口冒烟与文档工时（董嘉润 6 页）；支付域、状态机 v4、订单支付流程、断言与接口统稿、流程与登记（王振涛 9 页）；配送域、跨聚合协作、个性化定价、测试与文档、架构分层（林初俊 9 页）；前端各页联调、失败落点、5 个缺陷复验与个性化展示（嵇宇锋 7 页）。讲稿见 [第6次阶段性评审报告](第6次阶段性评审报告)。
 
 ## 需求文档
 
